@@ -1,0 +1,3 @@
+# DEMO: no indexar. Al publicar de verdad, cambiar por "Allow: /" y añadir el sitemap.
+User-agent: *
+Disallow: /
