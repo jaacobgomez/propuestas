@@ -18,8 +18,10 @@
   const { dia, min } = ahoraMadrid();
   document.querySelectorAll('[data-tabla-horario] tr').forEach((tr) => { if (tr.dataset.dia === dia) tr.setAttribute('data-hoy', ''); });
 
-  const estado = document.querySelector('[data-estado]');
-  if (estado) {
+  // Utilidades para los scripts «firma» de cada maqueta (se cargan después de este).
+  window.radar = { reducido, ahoraMadrid, tramos, DIAS };
+
+  document.querySelectorAll('[data-estado]').forEach((estado) => {
     try {
       const horario = JSON.parse(estado.dataset.horario);
       const hoy = tramos(horario[dia]);
@@ -44,7 +46,7 @@
         estado.dataset.abierto = 'no';
       }
     } catch { /* si algo falla, se queda el texto por defecto */ }
-  }
+  });
 
   // --- Aparición al hacer scroll ---
   const revelar = document.querySelectorAll('.revelar');
@@ -59,7 +61,7 @@
   // --- Parallax (solo pantallas grandes y sin movimiento reducido) ---
   const capas = [...document.querySelectorAll('[data-parallax]')];
   const flotante = document.querySelector('[data-flotante]');
-  const portada = document.querySelector('.portada');
+  const portada = document.querySelector('[data-portada], .portada');
   let pendiente = false;
   const pintar = () => {
     pendiente = false;
