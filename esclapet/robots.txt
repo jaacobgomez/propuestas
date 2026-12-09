@@ -1,0 +1,4 @@
+# DEMO PRIVADA: no se prohíbe el rastreo para que los buscadores puedan leer el «noindex» (meta y X-Robots-Tag).
+# Al publicar de verdad, quitar el noindex y añadir el sitemap.
+User-agent: *
+Allow: /
