@@ -1,3 +1,17 @@
+// «Aparta tu pan»: junta los panes marcados en una frase para decirla por teléfono. No envía nada.
+(() => {
+  const caja = document.querySelector('[data-encargo]');
+  const salida = caja?.querySelector('[data-pedido]');
+  if (!salida) return;
+  const vacio = salida.textContent;
+  caja.addEventListener('change', () => {
+    const panes = [...caja.querySelectorAll('input:checked')].map((i) => i.value.toLowerCase());
+    salida.textContent = panes.length
+      ? `Al llamar, di: «Hola, ¿me guardáis ${panes.length > 1 ? `${panes.slice(0, -1).join(', ')} y ${panes.at(-1)}` : panes[0]}?»`
+      : vacio;
+  });
+})();
+
 // Firma «horno»: la ventanilla del horno sube de 20 a 220 °C según bajas y el pan se dora.
 // Al llegar al final, «¡Listo!». Con movimiento reducido se pinta igual, sin transiciones.
 (() => {

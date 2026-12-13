@@ -58,6 +58,14 @@
     revelar.forEach((e) => io.observe(e));
   }
 
+  // --- Carril de fotos: los botones avanzan casi una pantalla ---
+  document.querySelectorAll('[data-carril]').forEach((carril) => {
+    const pista = carril.querySelector('[data-pista]');
+    carril.querySelectorAll('[data-mover]').forEach((boton) => boton.addEventListener('click', () => {
+      pista.scrollBy({ left: pista.clientWidth * 0.7 * Number(boton.dataset.mover), behavior: reducido ? 'auto' : 'smooth' });
+    }));
+  });
+
   // --- Parallax (solo pantallas grandes y sin movimiento reducido) ---
   const capas = [...document.querySelectorAll('[data-parallax]')];
   const flotante = document.querySelector('[data-flotante]');

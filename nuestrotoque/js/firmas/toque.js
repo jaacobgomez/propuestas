@@ -33,6 +33,27 @@
     if (copiar) copiar.hidden = !(mensaje && navigator.clipboard);
   };
   raiz.addEventListener('change', actualizar);
+
+  // Deseleccionar: volver a tocar una opción ya elegida la quita (los radios, por sí solos, no dejan).
+  // Sin JavaScript siguen siendo radios normales.
+  let estabaMarcado = null;
+  const recuerda = (e) => { const r = e.target.closest('input[type="radio"]'); estabaMarcado = r && r.checked ? r : null; };
+  raiz.addEventListener('pointerdown', (e) => {
+    const et = e.target.closest('label'); const r = et && et.control;
+    estabaMarcado = r && r.type === 'radio' && r.checked ? r : null;
+  });
+  raiz.addEventListener('keydown', (e) => {
+    if (e.key === ' ' || e.key === 'Enter') recuerda(e);
+    if ((e.key === ' ' || e.key === 'Enter') && e.target.matches?.('input[type="radio"]') && e.target.checked) {
+      e.preventDefault(); e.target.checked = false; estabaMarcado = null; actualizar();
+    }
+  });
+  raiz.addEventListener('click', (e) => {
+    const r = e.target.matches?.('input[type="radio"]') ? e.target : null; // el clic del label llega después al input
+    if (!r) return;
+    if (estabaMarcado === r && !r.disabled) { r.checked = false; actualizar(); }
+    estabaMarcado = null;
+  });
   actualizar();
 
   if (copiar) copiar.addEventListener('click', async () => {
